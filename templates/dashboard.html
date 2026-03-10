@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dashboard</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static',filename='style.css') }}"
+    />
+  </head>
+
+  <body>
+    <div class="container">
+      <h2>DASHBOARD</h2>
+
+      <h3>RANDOM JOKE</h3>
+
+      <p>{{ joke }}</p>
+
+      <a class="logout" href="/logout">Logout</a>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+__pycache__/
+
+env_registration/
+.DS_Store
+
+.env

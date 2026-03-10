@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Register</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static',filename='style.css') }}"
+    />
+  </head>
+
+  <body>
+    <div class="container">
+      <h2>REGISTER</h2>
+
+      {% if error %}
+      <p class="error">{{ error }}</p>
+      {% endif %}
+
+      <form method="POST" onsubmit="return validateForm()">
+
+        <input
+          type="text"
+          name="first_name"
+          placeholder="FIRST NAME"
+          required
+          maxlength="30"
+        />
+
+        <input
+          type="text"
+          name="last_name"
+          placeholder="LAST NAME"
+          required
+          maxlength="30"
+        />
+
+        <input type="email" name="email" placeholder="EMAIL" required />
+
+        <input
+          type="password"
+          name="password"
+          placeholder="PASSWORD"
+          minlength="6"
+          maxlength="12"
+          required
+        />
+
+        <input
+          type="password"
+          name="confirm_password"
+          placeholder="CONFIRM PASSWORD"
+          required
+        />
+
+        <textarea name="address" placeholder="ADDRESS" required></textarea>
+
+        <div class="options">
+          <p><b>HOBBIES</b></p>
+
+          <label class="option-item">
+            <input type="checkbox" name="hobbies" value="reading" />
+            <span>Reading</span>
+          </label>
+
+          <label class="option-item">
+            <input type="checkbox" name="hobbies" value="music" />
+            <span>Music</span>
+          </label>
+
+          <label class="option-item">
+            <input type="checkbox" name="hobbies" value="sports" />
+            <span>Sports</span>
+          </label>
+        </div>
+
+        <div class="options">
+          <p><b>GENDER</b></p>
+
+          <label class="option-item">
+            <input type="radio" name="gender" value="male" required />
+            <span>Male</span>
+          </label>
+
+          <label class="option-item">
+            <input type="radio" name="gender" value="female" />
+            <span>Female</span>
+          </label>
+        </div>
+
+        <label class="option-item terms">
+          <input type="checkbox" name="terms" value="accepted" />
+          <span>I accept terms & services</span>
+        </label>
+
+        <br />
+
+        <button type="submit">REGISTER</button>
+
+        <div class="link">
+          Already have an account?
+          <a href="/login">Login</a>
+        </div>
+
+      </form>
+    </div>
+
+    <script>
+      function validateForm() {
+
+        let firstName = document.querySelector("[name='first_name']").value.trim();
+        let lastName = document.querySelector("[name='last_name']").value.trim();
+        let email = document.querySelector("[name='email']").value.trim();
+        let password = document.querySelector("[name='password']").value;
+        let confirm = document.querySelector("[name='confirm_password']").value;
+        let address = document.querySelector("[name='address']").value.trim();
+
+        let hobbies = document.querySelectorAll("input[name='hobbies']:checked");
+        let gender = document.querySelector("input[name='gender']:checked");
+        let terms = document.querySelector(".terms input").checked;
+
+        if (!firstName || !lastName || !email || !password || !confirm || !address) {
+          alert("All fields must be filled");
+          return false;
+        }
+
+        if (firstName.length > 30 || lastName.length > 30) {
+          alert("First and Last name must be less than 30 characters");
+          return false;
+        }
+
+        if (password.length < 6 || password.length > 12) {
+          alert("Password must be between 6 and 12 characters");
+          return false;
+        }
+
+        if (password !== confirm) {
+          alert("Passwords do not match");
+          return false;
+        }
+
+        let wordCount = address.trim().split(/\s+/).length;
+
+        if (wordCount < 3) {
+          alert("Address must contain more than 3 words");
+          return false;
+        }
+
+        if (hobbies.length === 0) {
+          alert("Select at least one hobby");
+          return false;
+        }
+
+        if (!gender) {
+          alert("Please select gender");
+          return false;
+        }
+
+        if (!terms) {
+          alert("You must accept Terms & Services");
+          return false;
+        }
+
+        return true;
+      }
+    </script>
+
+  </body>
+</html>
